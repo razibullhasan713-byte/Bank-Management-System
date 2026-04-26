@@ -6,7 +6,7 @@ public class BankApp {
     static ArrayList<Account> list = new ArrayList<>();
     static Account user = null;
     static JFrame f = new JFrame("Bank App");
-    static Color navy = new Color(0, 31, 63); // ভরাট গাঢ় নীল
+    static Color navy = new Color(0, 31, 63); 
 
     public static void main(String[] args) {
         f.setSize(400, 500);
@@ -14,7 +14,6 @@ public class BankApp {
         f.setLocationRelativeTo(null);
         menu();
     }
-     // ১. মেইন মেনু
     static void menu() {
         f.getContentPane().removeAll();
         f.setLayout(new FlowLayout(1, 10, 20));
@@ -24,11 +23,10 @@ public class BankApp {
 
         btn("Create Account").addActionListener(e -> reg());
         btn("Login").addActionListener(e -> log());
-        btn("Exit").addActionListener(e -> System.exit(0)); // এক্সিট বাটন
+        btn("Exit").addActionListener(e -> System.exit(0));
 
         f.revalidate(); f.repaint(); f.setVisible(true);
     }
-// ২. অ্যাকাউন্ট খোলা
     static void reg() {
         JTextField n = new JTextField(), i = new JTextField(), p = new JTextField(), d = new JTextField();
         Object[] in = {"Name:", n, "Acc No:", i, "PIN:", p, "Deposit:", d};
@@ -38,7 +36,6 @@ public class BankApp {
         }
     }
 
-    // ৩. লগইন
     static void log() {
         String id = JOptionPane.showInputDialog("Acc No:"), pin = JOptionPane.showInputDialog("PIN:");
         for (Account a : list) if (a.getAccountNumber().equals(id) && a.getPin().equals(pin)) {
@@ -46,8 +43,6 @@ public class BankApp {
         }
         JOptionPane.showMessageDialog(null, "Failed!");
     }
-
-    // ৪. ড্যাশবোর্ড
     static void dash() {
         f.getContentPane().removeAll();
         f.setLayout(new FlowLayout(1, 10, 20)); 
@@ -61,8 +56,6 @@ public class BankApp {
         f.revalidate(); 
         f.repaint();
     }
-
-    // ৫. সব কাজ (উইথড্র, ডিপোজিট, ব্যালেন্স)
     static void work(String op) {
         if (op.equals("Logout")) { user = null; menu(); return; }
         if (op.equals("Balance")) JOptionPane.showMessageDialog(null, "Current: $" + user.getBalance());
@@ -77,8 +70,6 @@ public class BankApp {
             }
         }
     }
-
-    // সহজ বাটন মেথড (গাঢ় নীল বক্স, সাদা লেখা)
     static JButton btn(String t) {
         JButton b = new JButton(t);
         b.setPreferredSize(new Dimension(280, 45));
